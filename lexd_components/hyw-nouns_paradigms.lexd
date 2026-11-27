@@ -144,6 +144,7 @@ DeclDeclinableInterjection SubstZero NouNinflBoundary
 NumericalBase|CardinalFraction SubstZero  NouNinflBoundary
 # NumericalBase|CardinalFraction SubstZero  NouNinflBoundaryRed # I don't think these reduce Dir LR
 ClassicalOrdinals [<num><ord>:]  SubstZero  NouNinflBoundary
+NumericalBase CardinalAdjectizedSuffix SubstZero  NouNinflBoundary
 AdverbialPronounDeclinable AdvZero SubstZero  NouNinflBoundary
 
 PATTERN ParticipleDeclStem

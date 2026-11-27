@@ -4,27 +4,31 @@
 #### Using only standard numbers and most common colloquial variants
 
 PATTERNS
+CardinalFraction
+HalfFraction
 
 #Cardinals and unordinals
-CardinalFraction
-ClassicalOrdinals [<num><ord>:]
 NumericalBase
 #Declined numbers are computed in the nouns paradigm file
+
+# number+ական like հինգերորդական
+NumericalBase NouNinflBoundaryRed? CardinalAdjectizedSuffix
 
 
 
 PATTERN NumericalBase
 #Base for declension and so
-NumberWeird [<num>:]
 OnesCardinal 
 Number2Declined 
 OnesOrdinal 
 DecadesCardinalOrdinal
 CardinalOrdinalHundreds
 CardinalOrdinalThousandsMillions
+ClassicalOrdinals [<num><ord>:]
 
 PATTERN OnesCardinal
 #Numbers 1-9, including meaningless def
+NumberWeird [<num>:]
 Number1   [<num>:]
 Number2 [<num>:]
 Number3_4 [<num>:]
@@ -34,14 +38,16 @@ Number7_8_9 [<num>:] Def?
 PATTERN OnesOrdinal
 #Ordinals 1-9, including fused ordinals like առաջին
 OnesCardinal OrdinalSuffixRegular
+Number2Declined OrdinalSuffixRegular
 SpecialOrdinals [<num><ord>:]
+
 
 PATTERN DecadesCardinalOrdinal
 #Numbers 10, 20/30/../90, and combined forms like 11
 #Assume the intervening definite nasal and schwa are optional
 Number10 [<num>:] MeaninglessDefNasal? OrdinalSuffixRegular?
 NumberDecades [<num>:] OrdinalSuffixRegular?
-Number10 MeaninglessDefNasal ConnectiveSchwa? OnesCardinal|OnesOrdinal|Number2Declined
+Number10 MeaninglessDefNasal? ConnectiveSchwa? OnesCardinal|OnesOrdinal|Number2Declined
 NumberDecades (ConnectiveSchwa|ConnectiveU)? OnesCardinal|OnesOrdinal|Number2Declined
 
 PATTERN CardinalOrdinalHundreds
@@ -49,34 +55,41 @@ OnesCardinal? NumberHundred [<num>:] OrdinalSuffixRegular?
 OnesCardinal? NumberHundred (ConnectiveSchwa|ConnectiveU)? OnesCardinal|OnesOrdinal|DecadesCardinalOrdinal|Number2Declined
 
 PATTERN CardinalOrdinalThousandsMillions
-NumberThousand [<num>:] OrdinalSuffixRegular?
-NumberMillionUp [<num>:] OrdinalSuffixRegular?
+OnesCardinal? NumberThousand [<num>:] OrdinalSuffixRegular?
+OnesCardinal? NumberThousand (ConnectiveSchwa|ConnectiveU)? OnesCardinal|OnesOrdinal|DecadesCardinalOrdinal|Number2Declined
+OnesCardinal? NumberMillionUp [<num>:] OrdinalSuffixRegular?
+OnesCardinal? NumberMillionUp (ConnectiveSchwa|ConnectiveU)? OnesCardinal|OnesOrdinal|DecadesCardinalOrdinal|Number2Declined
+
+
 
 
 PATTERN CardinalFraction
 #This is for fractions that are spelled without a space liek մէկուկէս one-and-half
-OnesCardinal ConnectiveU HalfFraction
-Number10 [<num>:] MeaninglessDefNasal? ConnectiveU HalfFraction
+NumericalBase MeaninglessDefNasal? ConnectiveU HalfFraction
 
 LEXICON Number1
-մէկ:մէկ 
-մեկ:մեկ  # Dir/LR EA
+մէկ:մէկ  
+մեկ:մեկ # Dir/LR 
 LEXICON Number2
 երկու:երկու  
+էրկու:էրկու
 LEXICON Number2Declined(2)
-երկուք:երկուք  <num>
+երկուք:երկուք  <num> 
+երկուս:երկուս  <num># Dir/LR
 LEXICON Number3_4
+իրեք:իրեք
 երեք:երեք  
 չորս:չորս  
 LEXICON Number0_5_6
 զէրօ:զէրօ  
-զրօ:զրօ # Dir/LR
-զրո:զրո  # Dir/LR EA
+զերօ:զերօ   # Dir/LR
+զրօ:զրօ  # Dir/LR 
+զրո:զրո # Dir/LR
 հինգ:հինգ  
 վեց:վեց  
 LEXICON Number7_8_9
-եօթ:եօթ  
-յոթ:յոթ  # Dir/LR EA
+եօթ:եօթ 
+յոթ:յոթ  # Dir/LR  
 ութ:ութ  
 ին:ին  
 LEXICON Number10
@@ -85,11 +98,12 @@ LEXICON NumberDecades
 քսան:քսան  
 երեսուն:երեսուն  
 քառասուն:քառասուն  
-յիսուն:յիսուն  
-հիսուն:հիսուն  # Dir/LR EA
+քառսուն:քառսուն # Dir/LR
+յիսուն:յիսուն 
+հիսուն:հիսուն  # Dir/LR   
 վաթսուն:վաթսուն  
-եօթանասուն:եօթանասուն  
-յոթանասուն:յոթանասուն  # Dir/LR EA
+եօթանասուն:եօթանասուն 
+յոթանասուն:յոթանասուն   # Dir/LR  
 ութսուն:ութսուն  
 ինիսուն:ինիսուն  
 իննսուն:իննսուն  
@@ -97,6 +111,7 @@ LEXICON NumberDecades
 
 LEXICON NumberHundred
 հարիւր:հարիւր  
+հարյուր:հարյուր   # Dir/LR
 LEXICON NumberThousand
 հազար:հազար  
 LEXICON NumberMillionUp
@@ -105,9 +120,14 @@ LEXICON NumberMillionUp
 պիլիոն:պիլիոն  
 միլիարդ:միլիարդ  
 միլիառ:միլիառ  
+երկիլիոն:երկիլիոն
+եռիլիոն:եռիլիոն
+տրիլիոն:տրիլիոն
+
 LEXICON NumberWeird
 # These are numbers which are rarely found and don't form complex numbers
 մի:մի
+մե:մե   # Dir/LR
 
 LEXICON MeaninglessDefNasal
 <def_meaningless>:ն
@@ -125,9 +145,14 @@ LEXICON SpecialOrdinals
 երրորդ:երրորդ 
 չորրորդ:չորրորդ 
 
+LEXICON CardinalAdjectizedSuffix
+<adj>:ական
+
+
 LEXICON HalfFraction
-<frac>:կէս
-<frac>:քառորդ
+կես<frac>:կես # Dir/LR
+կէս<frac>:կէս 
+քառորդ<frac>:քառորդ
 
 LEXICON ClassicalOrdinals
 # Kouyoumdjian had some classical ordinals
@@ -135,20 +160,21 @@ LEXICON ClassicalOrdinals
 վաթսներորդ:վաթսներորդ
 հնգետասաներորդ:հնգետասաներորդ
 տասներկուերորդ:տասներկուերորդ
-յիսներորդ:յիսներորդ
-վեցհարիւրորդ:վեցհարիւրորդ
+հիսներորդ:հիսներորդ
+վեցհարյուրորդ:վեցհարյուրորդ
 քառսուներորդ:քառսուներորդ
 վեշտասաներորդ:վեշտասաներորդ
 տասներեքերորդ:տասներեքերորդ
 երեսներորդ:երեսներորդ
 երեքհարիւր:երեքհարիւր
-չորեքհարիւրորդ:չորեքհարիւրորդ
+չորեքհարյուրորդ:չորեքհարյուրորդ
 քառասներորդ:քառասներորդ
 երեքտասաներորդ:երեքտասաներորդ
 չորեքտասաներորդ:չորեքտասաներորդ
 մետասաներորդ:մետասաներորդ
-ութեւտասներորդ:ութեւտասներորդ
-եօթանասներորդ:եօթանասներորդ
+ութևտասներորդ:ութևտասներորդ
+յոթանասներորդ:յոթանասներորդ
 իննսներորդ:իննսներորդ
 ութսներորդ:ութսներորդ
-իննեւտասներորդ:իննեւտասներորդ
+իննևտասներորդ:իննևտասներորդ
+տասնորդ:տասնորդ

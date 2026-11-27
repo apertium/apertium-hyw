@@ -32,6 +32,9 @@ DigitNumbers [<num><ord>:րդ] Def?  # Dir/LR - analyse without the - but don't 
 AbbreviationDeclinable  [<abbr>:]  ([:-] StrandedAffixes)?
 AbbreviationDeclinable   [<abbr>:] StrandedAffixes     # Dir/LR - analyse without the - but don't generate
 
+# Other
+AbbreviationOtherUndec [<abbr>:]
+
 
 
 PATTERN StrandedAffixes
@@ -58,19 +61,21 @@ LEXICON AbbreviationNumbers
 հզ:հզ
 մկ:մկ
 քկ:քկ
-անգլ:անգլ
 ԺԳ:ԺԳ
 ԺԴ:ԺԴ
 ԺԵ:ԺԵ
 ԺԶ:ԺԶ
 ԺԸ:ԺԸ
 ԺԹ:ԺԹ
-լատ:լատ
 ծն:ծն
+
+
+
+LEXICON AbbreviationOtherUndec
+անգլ:անգլ
+լատ:լատ
 յուն:յուն
-սբ:սբ
 վրաց:վրաց
-փրոֆ:փրոֆ
 ֆր:ֆր
 
 
@@ -111,6 +116,7 @@ LEXICON AbbreviationDeclinable
 ՍՕԽ:ՍՕԽ
 ՔԱՍԱՏ:ՔԱՍԱՏ
 
+
 LEXICON AbbreviationTitles
 #These are abbreivations for titles. They are not declinable
 պր:պր
@@ -135,6 +141,8 @@ LEXICON AbbreviationTitles
 ԺԲ:ԺԲ
 կեդր:կեդր
 եղբ:եղբ
+սբ:սբ
+փրոֆ:փրոֆ
 
 
 PATTERN DigitNumbers
